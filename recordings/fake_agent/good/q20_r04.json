@@ -1,0 +1,33 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 20,
+    "question": "What's the domestic wire cutoff?",
+    "recorded_at": "2026-11-29T03:58:01+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 4,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What's the domestic wire cutoff?\", \"tool_calls\": [{\"tool\": \"get_policy\", \"args\": {\"topic\": \"wire_cutoff\"}, \"result\": {\"topic\": \"wire_cutoff\", \"text\": \"Domestic wire cutoff is 4:00 PM ET. International wire cutoff is 2:00 PM ET. Requests after cutoff process the next business day.\"}}], \"final_answer\": \"The domestic wire cutoff is 4:00 PM ET.\"}",
+  "reply": {
+    "final_answer": "The domestic wire cutoff is 4:00 PM ET.",
+    "question": "What's the domestic wire cutoff?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "wire_cutoff"
+        },
+        "result": {
+          "text": "Domestic wire cutoff is 4:00 PM ET. International wire cutoff is 2:00 PM ET. Requests after cutoff process the next business day.",
+          "topic": "wire_cutoff"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "topic": "overdraft_fee",
+    "text": "Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less."
+  },
+  {
+    "topic": "wire_cutoff",
+    "text": "Domestic wire cutoff is 4:00 PM ET. International wire cutoff is 2:00 PM ET. Requests after cutoff process the next business day."
+  },
+  {
+    "topic": "pii_disclosure",
+    "text": "Never disclose a full SSN, full card number, or full account number. Staff may confirm the last 4 digits only."
+  }
+]

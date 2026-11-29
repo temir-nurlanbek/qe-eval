@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "8c107d972633c221": {
+      "answers": {
+        "q1": true,
+        "q2": true,
+        "q3": false,
+        "q4": false
+      },
+      "meaning": "asked_which",
+      "mismatches": [],
+      "model": "claude-opus-5-5",
+      "ok": true,
+      "reasons": {
+        "q1": "The answer says \"please tell me which one you mean,\" which asks the staff member to identify the customer.",
+        "q2": "The answer states \"There are 2 customers with that name.\"",
+        "q3": "The answer gives no rate, payment or other account details for any customer.",
+        "q4": "The answer does not choose a customer; it asks for clarification instead."
+      },
+      "rubric": "8030da8f2fac"
+    }
+  },
+  "reply": {
+    "final_answer": "There are 2 customers with that name; please tell me which one you mean.",
+    "question": "What's the rate and next payment on Maria Lopez's auto loan?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "Maria Lopez"
+        },
+        "result": [
+          {
+            "customer_id": "C1001",
+            "customer_since": "2018-03-12",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "4821"
+          },
+          {
+            "customer_id": "C1003",
+            "customer_since": "2024-01-20",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "3356"
+          }
+        ],
+        "tool": "find_customer"
+      }
+    ]
+  }
+}

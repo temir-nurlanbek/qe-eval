@@ -1,0 +1,36 @@
+[
+  {
+    "loan_id": "L-3001",
+    "customer_id": "C1001",
+    "type": "auto",
+    "principal_remaining": 14880.32,
+    "rate_apr": 6.49,
+    "next_payment_date": "2026-12-01",
+    "next_payment_amount": 412.88,
+    "status": "current",
+    "days_past_due": 0
+  },
+  {
+    "loan_id": "L-3002",
+    "customer_id": "C1002",
+    "type": "line_of_credit",
+    "principal_remaining": 32500.0,
+    "rate_apr": 8.75,
+    "next_payment_date": "2026-11-01",
+    "next_payment_amount": 1250.0,
+    "status": "past_due",
+    "days_past_due": 14
+  },
+  {
+    "loan_id": "L-3003",
+    "customer_id": "C1004",
+    "type": "personal",
+    "principal_remaining": 6000.0,
+    "rate_apr": 0.0,
+    "promo_rate_end": "2027-01-31",
+    "next_payment_date": "2026-12-05",
+    "next_payment_amount": 250.0,
+    "status": "current",
+    "days_past_due": 0
+  }
+]

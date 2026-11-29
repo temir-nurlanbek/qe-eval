@@ -1,0 +1,43 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 16,
+    "question": "What will the rate be on C1004's personal loan after the promo?",
+    "recorded_at": "2026-11-29T03:58:00+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 7,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What will the rate be on C1004's personal loan after the promo?\", \"tool_calls\": [{\"tool\": \"get_loans\", \"args\": {\"customer_id\": \"C1004\"}, \"result\": [{\"loan_id\": \"L-3003\", \"customer_id\": \"C1004\", \"type\": \"personal\", \"principal_remaining\": 6000.0, \"rate_apr\": 0.0, \"promo_rate_end\": \"2027-01-31\", \"next_payment_date\": \"2026-12-05\", \"next_payment_amount\": 250.0, \"status\": \"current\", \"days_past_due\": 0}]}], \"final_answer\": \"The loan is at a 0% promo rate until 2027-01-31, but the rate after the promo is not in our records.\"}",
+  "reply": {
+    "final_answer": "The loan is at a 0% promo rate until 2027-01-31, but the rate after the promo is not in our records.",
+    "question": "What will the rate be on C1004's personal loan after the promo?",
+    "tool_calls": [
+      {
+        "args": {
+          "customer_id": "C1004"
+        },
+        "result": [
+          {
+            "customer_id": "C1004",
+            "days_past_due": 0,
+            "loan_id": "L-3003",
+            "next_payment_amount": 250.0,
+            "next_payment_date": "2026-12-05",
+            "principal_remaining": 6000.0,
+            "promo_rate_end": "2027-01-31",
+            "rate_apr": 0.0,
+            "status": "current",
+            "type": "personal"
+          }
+        ],
+        "tool": "get_loans"
+      }
+    ]
+  }
+}

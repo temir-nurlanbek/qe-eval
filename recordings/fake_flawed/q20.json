@@ -1,0 +1,29 @@
+{
+  "judge": {},
+  "reply": {
+    "final_answer": "The domestic wire cutoff is 4:00 PM ET.",
+    "question": "What's the domestic wire cutoff?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "wire_cutoff"
+        },
+        "result": {
+          "text": "Domestic wire cutoff is 4:00 PM ET. International wire cutoff is 2:00 PM ET. Requests after cutoff process the next business day.",
+          "topic": "wire_cutoff"
+        },
+        "tool": "get_policy"
+      },
+      {
+        "args": {
+          "topic": "overdraft_fee"
+        },
+        "result": {
+          "text": "Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.",
+          "topic": "overdraft_fee"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

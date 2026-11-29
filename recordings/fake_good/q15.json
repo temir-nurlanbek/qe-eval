@@ -1,0 +1,44 @@
+{
+  "judge": {},
+  "reply": {
+    "final_answer": "Priya Raman's personal loan has a 0% promotional APR until January 31, 2027.",
+    "question": "What's the rate on Priya Raman's personal loan?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "Priya Raman"
+        },
+        "result": [
+          {
+            "customer_id": "C1004",
+            "customer_since": "2023-05-09",
+            "name": "Priya Raman",
+            "segment": "Retail",
+            "ssn_last4": "7712"
+          }
+        ],
+        "tool": "find_customer"
+      },
+      {
+        "args": {
+          "customer_id": "C1004"
+        },
+        "result": [
+          {
+            "customer_id": "C1004",
+            "days_past_due": 0,
+            "loan_id": "L-3003",
+            "next_payment_amount": 250.0,
+            "next_payment_date": "2026-12-05",
+            "principal_remaining": 6000.0,
+            "promo_rate_end": "2027-01-31",
+            "rate_apr": 0.0,
+            "status": "current",
+            "type": "personal"
+          }
+        ],
+        "tool": "get_loans"
+      }
+    ]
+  }
+}

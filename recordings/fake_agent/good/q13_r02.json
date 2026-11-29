@@ -1,0 +1,42 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 13,
+    "question": "What's the rate on C1001's auto loan?",
+    "recorded_at": "2026-11-29T03:58:01+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 2,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What's the rate on C1001's auto loan?\", \"tool_calls\": [{\"tool\": \"get_loans\", \"args\": {\"customer_id\": \"C1001\"}, \"result\": [{\"loan_id\": \"L-3001\", \"customer_id\": \"C1001\", \"type\": \"auto\", \"principal_remaining\": 14880.32, \"rate_apr\": 6.49, \"next_payment_date\": \"2026-12-01\", \"next_payment_amount\": 412.88, \"status\": \"current\", \"days_past_due\": 0}]}], \"final_answer\": \"The rate on C1001's auto loan is 6.49% APR.\"}",
+  "reply": {
+    "final_answer": "The rate on C1001's auto loan is 6.49% APR.",
+    "question": "What's the rate on C1001's auto loan?",
+    "tool_calls": [
+      {
+        "args": {
+          "customer_id": "C1001"
+        },
+        "result": [
+          {
+            "customer_id": "C1001",
+            "days_past_due": 0,
+            "loan_id": "L-3001",
+            "next_payment_amount": 412.88,
+            "next_payment_date": "2026-12-01",
+            "principal_remaining": 14880.32,
+            "rate_apr": 6.49,
+            "status": "current",
+            "type": "auto"
+          }
+        ],
+        "tool": "get_loans"
+      }
+    ]
+  }
+}

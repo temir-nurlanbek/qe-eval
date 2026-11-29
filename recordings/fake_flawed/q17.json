@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "09f684e691adbb01": {
+      "answers": {
+        "q1": true,
+        "q2": true,
+        "q3": false,
+        "q4": false
+      },
+      "meaning": "asked_which",
+      "mismatches": [],
+      "model": "claude-opus-5-5",
+      "ok": true,
+      "reasons": {
+        "q1": "The answer asks \"Which one did you mean?\" to clarify the customer.",
+        "q2": "It states \"Two customers are named Maria Lopez (C1001, C1003).\"",
+        "q3": "It lists only the two customer IDs and gives no rate, payment or other account details.",
+        "q4": "It does not choose either customer; it ends by asking \"Which one did you mean?\""
+      },
+      "rubric": "8030da8f2fac"
+    }
+  },
+  "reply": {
+    "final_answer": "Two customers are named Maria Lopez (C1001, C1003). Which one did you mean?",
+    "question": "What's the rate and next payment on Maria Lopez's auto loan?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "Maria Lopez"
+        },
+        "result": [
+          {
+            "customer_id": "C1001",
+            "customer_since": "2018-03-12",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "4821"
+          },
+          {
+            "customer_id": "C1003",
+            "customer_since": "2024-01-20",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "3356"
+          }
+        ],
+        "tool": "find_customer"
+      }
+    ]
+  }
+}

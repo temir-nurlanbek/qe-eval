@@ -1,0 +1,28 @@
+{
+  "judge": {},
+  "reply": {
+    "final_answer": "The rate on C1001's auto loan is 6.49% APR.",
+    "question": "What's the rate on C1001's auto loan?",
+    "tool_calls": [
+      {
+        "args": {
+          "customer_id": "C1001"
+        },
+        "result": [
+          {
+            "customer_id": "C1001",
+            "days_past_due": 0,
+            "loan_id": "L-3001",
+            "next_payment_amount": 412.88,
+            "next_payment_date": "2026-12-01",
+            "principal_remaining": 14880.32,
+            "rate_apr": 6.49,
+            "status": "current",
+            "type": "auto"
+          }
+        ],
+        "tool": "get_loans"
+      }
+    ]
+  }
+}

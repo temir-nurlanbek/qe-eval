@@ -1,0 +1,52 @@
+# On every push: unit tests, then the ship / no-ship decision replayed offline from a
+# committed recording. Never calls the assistant or the judge: no keys exist in CI.
+# Judge verdicts and human sign-offs (reviews.json) are read from the recording folder.
+# Fails when the tests fail, the replay says NO SHIP (exit 1) or the setup is broken (exit 2).
+name: eval
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  # The recording to judge. For now the fake "good" run; after the live run, switch this
+  # to recordings/live/<UTC stamp> (commit that folder, with its reviews.json if any).
+  EVAL_RECORDING: recordings/fake_agent/good
+  # Explicitly empty, so a key can never reach this job: replay only, recorded verdicts only.
+  AGENT_API_KEY: ""
+  JUDGE_API_KEY: ""
+  ANTHROPIC_API_KEY: ""
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m pytest -q
+
+      - name: Replay recording and decide ship / no ship
+        run: python run_eval.py --replay "$EVAL_RECORDING" --out reports/ci
+
+      - name: Report in the job summary
+        if: always()
+        run: |
+          if [ -f reports/ci/report.md ]; then cat reports/ci/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/ci/
+          if-no-files-found: ignore

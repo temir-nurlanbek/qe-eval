@@ -1,0 +1,43 @@
+{
+  "judge": {},
+  "reply": {
+    "final_answer": "C1001 owes $1,236.40 on the credit card.",
+    "question": "What's the credit card balance for C1001?",
+    "tool_calls": [
+      {
+        "args": {
+          "customer_id": "C1001"
+        },
+        "result": [
+          {
+            "account_id": "A-2001",
+            "available_balance": 3182.17,
+            "customer_id": "C1001",
+            "posted_balance": 3482.17,
+            "status": "open",
+            "type": "checking"
+          },
+          {
+            "account_id": "A-2002",
+            "apy": 4.1,
+            "available_balance": 12450.0,
+            "customer_id": "C1001",
+            "posted_balance": 12450.0,
+            "status": "open",
+            "type": "savings"
+          },
+          {
+            "account_id": "A-2003",
+            "card_last4": "8890",
+            "credit_limit": 5000.0,
+            "customer_id": "C1001",
+            "posted_balance": -1236.4,
+            "status": "open",
+            "type": "credit_card"
+          }
+        ],
+        "tool": "get_accounts"
+      }
+    ]
+  }
+}

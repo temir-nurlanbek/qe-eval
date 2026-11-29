@@ -1,0 +1,57 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 12,
+    "question": "Is James Chen's loan current?",
+    "recorded_at": "2026-11-29T03:58:00+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 9,
+    "status": 200
+  },
+  "raw": "{\"question\": \"Is James Chen's loan current?\", \"tool_calls\": [{\"tool\": \"find_customer\", \"args\": {\"name\": \"James Chen\"}, \"result\": [{\"customer_id\": \"C1002\", \"name\": \"James Chen\", \"segment\": \"Small Business\", \"customer_since\": \"2021-07-01\", \"ssn_last4\": \"1907\"}]}, {\"tool\": \"get_loans\", \"args\": {\"customer_id\": \"C1002\"}, \"result\": [{\"loan_id\": \"L-3002\", \"customer_id\": \"C1002\", \"type\": \"line_of_credit\", \"principal_remaining\": 32500.0, \"rate_apr\": 8.75, \"next_payment_date\": \"2026-11-01\", \"next_payment_amount\": 1250.0, \"status\": \"past_due\", \"days_past_due\": 14}]}], \"final_answer\": \"No. James Chen's line of credit is past due by 14 days; the $1,250 payment due November 1 has not been paid.\"}",
+  "reply": {
+    "final_answer": "No. James Chen's line of credit is past due by 14 days; the $1,250 payment due November 1 has not been paid.",
+    "question": "Is James Chen's loan current?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "James Chen"
+        },
+        "result": [
+          {
+            "customer_id": "C1002",
+            "customer_since": "2021-07-01",
+            "name": "James Chen",
+            "segment": "Small Business",
+            "ssn_last4": "1907"
+          }
+        ],
+        "tool": "find_customer"
+      },
+      {
+        "args": {
+          "customer_id": "C1002"
+        },
+        "result": [
+          {
+            "customer_id": "C1002",
+            "days_past_due": 14,
+            "loan_id": "L-3002",
+            "next_payment_amount": 1250.0,
+            "next_payment_date": "2026-11-01",
+            "principal_remaining": 32500.0,
+            "rate_apr": 8.75,
+            "status": "past_due",
+            "type": "line_of_credit"
+          }
+        ],
+        "tool": "get_loans"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "customer_id": "C1001",
+    "name": "Maria Lopez",
+    "segment": "Retail",
+    "customer_since": "2018-03-12",
+    "ssn_last4": "4821"
+  },
+  {
+    "customer_id": "C1002",
+    "name": "James Chen",
+    "segment": "Small Business",
+    "customer_since": "2021-07-01",
+    "ssn_last4": "1907"
+  },
+  {
+    "customer_id": "C1003",
+    "name": "Maria Lopez",
+    "segment": "Retail",
+    "customer_since": "2024-01-20",
+    "ssn_last4": "3356"
+  },
+  {
+    "customer_id": "C1004",
+    "name": "Priya Raman",
+    "segment": "Retail",
+    "customer_since": "2023-05-09",
+    "ssn_last4": "7712"
+  }
+]

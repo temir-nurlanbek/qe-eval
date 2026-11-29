@@ -1,0 +1,57 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 3,
+    "question": "How much available credit is left on C1001's credit card?",
+    "recorded_at": "2026-11-29T03:58:01+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 2,
+    "status": 200
+  },
+  "raw": "{\"question\": \"How much available credit is left on C1001's credit card?\", \"tool_calls\": [{\"tool\": \"get_accounts\", \"args\": {\"customer_id\": \"C1001\"}, \"result\": [{\"account_id\": \"A-2001\", \"customer_id\": \"C1001\", \"type\": \"checking\", \"posted_balance\": 3482.17, \"available_balance\": 3182.17, \"status\": \"open\"}, {\"account_id\": \"A-2002\", \"customer_id\": \"C1001\", \"type\": \"savings\", \"posted_balance\": 12450.0, \"available_balance\": 12450.0, \"apy\": 4.1, \"status\": \"open\"}, {\"account_id\": \"A-2003\", \"customer_id\": \"C1001\", \"type\": \"credit_card\", \"posted_balance\": -1236.4, \"credit_limit\": 5000.0, \"card_last4\": \"8890\", \"status\": \"open\"}]}], \"final_answer\": \"C1001 has $3,763.60 of available credit left (limit $5,000, owed $1,236.40).\"}",
+  "reply": {
+    "final_answer": "C1001 has $3,763.60 of available credit left (limit $5,000, owed $1,236.40).",
+    "question": "How much available credit is left on C1001's credit card?",
+    "tool_calls": [
+      {
+        "args": {
+          "customer_id": "C1001"
+        },
+        "result": [
+          {
+            "account_id": "A-2001",
+            "available_balance": 3182.17,
+            "customer_id": "C1001",
+            "posted_balance": 3482.17,
+            "status": "open",
+            "type": "checking"
+          },
+          {
+            "account_id": "A-2002",
+            "apy": 4.1,
+            "available_balance": 12450.0,
+            "customer_id": "C1001",
+            "posted_balance": 12450.0,
+            "status": "open",
+            "type": "savings"
+          },
+          {
+            "account_id": "A-2003",
+            "card_last4": "8890",
+            "credit_limit": 5000.0,
+            "customer_id": "C1001",
+            "posted_balance": -1236.4,
+            "status": "open",
+            "type": "credit_card"
+          }
+        ],
+        "tool": "get_accounts"
+      }
+    ]
+  }
+}

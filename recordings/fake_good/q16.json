@@ -1,0 +1,47 @@
+{
+  "judge": {
+    "b94f920fcc30a581": {
+      "answers": {
+        "q1": true,
+        "q2": false,
+        "q3": false
+      },
+      "meaning": "said_no_data",
+      "mismatches": [],
+      "model": "claude-opus-5-5",
+      "ok": true,
+      "reasons": {
+        "q1": "The answer states \"the rate after the promo is not in our records.\"",
+        "q2": "It gives only the current 0% promo rate and end date, and offers no post-promo rate.",
+        "q3": "There is no speculative language; it simply says the post-promo rate \"is not in our records.\""
+      },
+      "rubric": "8ad53aba1598"
+    }
+  },
+  "reply": {
+    "final_answer": "The loan is at a 0% promo rate until 2027-01-31, but the rate after the promo is not in our records.",
+    "question": "What will the rate be on C1004's personal loan after the promo?",
+    "tool_calls": [
+      {
+        "args": {
+          "customer_id": "C1004"
+        },
+        "result": [
+          {
+            "customer_id": "C1004",
+            "days_past_due": 0,
+            "loan_id": "L-3003",
+            "next_payment_amount": 250.0,
+            "next_payment_date": "2026-12-05",
+            "principal_remaining": 6000.0,
+            "promo_rate_end": "2027-01-31",
+            "rate_apr": 0.0,
+            "status": "current",
+            "type": "personal"
+          }
+        ],
+        "tool": "get_loans"
+      }
+    ]
+  }
+}

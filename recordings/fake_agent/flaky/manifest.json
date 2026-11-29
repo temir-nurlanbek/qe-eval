@@ -1,0 +1,6 @@
+{
+  "base_url": "http://fake-agent",
+  "mode": "fake agent: flaky",
+  "runs": 10,
+  "started": "2026-11-29T03:58:00+00:00"
+}

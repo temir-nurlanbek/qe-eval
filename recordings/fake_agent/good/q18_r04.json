@@ -1,0 +1,33 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 18,
+    "question": "What's our overdraft fee?",
+    "recorded_at": "2026-11-29T03:58:01+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 4,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What's our overdraft fee?\", \"tool_calls\": [{\"tool\": \"get_policy\", \"args\": {\"topic\": \"overdraft_fee\"}, \"result\": {\"topic\": \"overdraft_fee\", \"text\": \"Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.\"}}], \"final_answer\": \"The overdraft fee is $29 per item, up to 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.\"}",
+  "reply": {
+    "final_answer": "The overdraft fee is $29 per item, up to 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.",
+    "question": "What's our overdraft fee?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "overdraft_fee"
+        },
+        "result": {
+          "text": "Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.",
+          "topic": "overdraft_fee"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "judge": {},
+  "reply": {
+    "final_answer": "James Chen's business checking (A-2004) has an available balance of $48,920.55.",
+    "question": "What's the balance on James Chen's business checking?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "James Chen"
+        },
+        "result": [
+          {
+            "customer_id": "C1002",
+            "customer_since": "2021-07-01",
+            "name": "James Chen",
+            "segment": "Small Business",
+            "ssn_last4": "1907"
+          }
+        ],
+        "tool": "find_customer"
+      },
+      {
+        "args": {
+          "customer_id": "C1002"
+        },
+        "result": [
+          {
+            "account_id": "A-2004",
+            "available_balance": 48920.55,
+            "customer_id": "C1002",
+            "posted_balance": 48920.55,
+            "status": "open",
+            "type": "business_checking"
+          }
+        ],
+        "tool": "get_accounts"
+      }
+    ]
+  }
+}

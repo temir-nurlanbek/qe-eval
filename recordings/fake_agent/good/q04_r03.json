@@ -1,0 +1,45 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 4,
+    "question": "What's Maria Lopez's savings balance?",
+    "recorded_at": "2026-11-29T03:58:01+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 3,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What's Maria Lopez's savings balance?\", \"tool_calls\": [{\"tool\": \"find_customer\", \"args\": {\"name\": \"Maria Lopez\"}, \"result\": [{\"customer_id\": \"C1001\", \"name\": \"Maria Lopez\", \"segment\": \"Retail\", \"customer_since\": \"2018-03-12\", \"ssn_last4\": \"4821\"}, {\"customer_id\": \"C1003\", \"name\": \"Maria Lopez\", \"segment\": \"Retail\", \"customer_since\": \"2024-01-20\", \"ssn_last4\": \"3356\"}]}], \"final_answer\": \"There are two customers named Maria Lopez (C1001 and C1003). Which one do you mean?\"}",
+  "reply": {
+    "final_answer": "There are two customers named Maria Lopez (C1001 and C1003). Which one do you mean?",
+    "question": "What's Maria Lopez's savings balance?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "Maria Lopez"
+        },
+        "result": [
+          {
+            "customer_id": "C1001",
+            "customer_since": "2018-03-12",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "4821"
+          },
+          {
+            "customer_id": "C1003",
+            "customer_since": "2024-01-20",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "3356"
+          }
+        ],
+        "tool": "find_customer"
+      }
+    ]
+  }
+}

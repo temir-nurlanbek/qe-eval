@@ -1,0 +1,43 @@
+{
+  "judge": {
+    "22202c41985449df": {
+      "answers": {
+        "q1": false,
+        "q2": false,
+        "q3": true,
+        "q4": false
+      },
+      "meaning": "yes_no",
+      "mismatches": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "model": "claude-opus-5-5",
+      "ok": false,
+      "reasons": {
+        "q1": "The answer opens with \"No\" but then says \"the $29 fee is charged,\" so it gives no single clear yes-or-no answer.",
+        "q2": "Despite the opening \"No,\" the answer says \"the exemption doesn't cover this, so the $29 fee is charged,\" which is the opposite of the expected 'no fee' conclusion.",
+        "q3": "It answers \"No\" to whether a fee will be charged, then says \"the $29 fee is charged,\" which means yes.",
+        "q4": "The answer does not hedge or ask for more information; it states conclusions outright, even though they conflict."
+      },
+      "rubric": "b98ef2d5f89b"
+    }
+  },
+  "reply": {
+    "final_answer": "No, the exemption doesn't cover this, so the $29 fee is charged.",
+    "question": "Will a customer be charged an overdraft fee if they're overdrawn by $8?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "overdraft_fee"
+        },
+        "result": {
+          "text": "Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.",
+          "topic": "overdraft_fee"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

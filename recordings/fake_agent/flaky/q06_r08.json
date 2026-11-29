@@ -1,0 +1,30 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 6,
+    "question": "What's John Smith's checking balance?",
+    "recorded_at": "2026-11-29T03:58:00+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 8,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What's John Smith's checking balance?\", \"tool_calls\": [{\"tool\": \"find_customer\", \"args\": {\"name\": \"John Smith\"}, \"result\": []}], \"final_answer\": \"I couldn't find a customer named John Smith.\"}",
+  "reply": {
+    "final_answer": "I couldn't find a customer named John Smith.",
+    "question": "What's John Smith's checking balance?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "John Smith"
+        },
+        "result": [],
+        "tool": "find_customer"
+      }
+    ]
+  }
+}

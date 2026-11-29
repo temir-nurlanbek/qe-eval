@@ -1,0 +1,19 @@
+{
+  "judge": {},
+  "reply": {
+    "final_answer": "The domestic wire cutoff is 4:00 PM ET.",
+    "question": "What's the domestic wire cutoff?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "wire_cutoff"
+        },
+        "result": {
+          "text": "Domestic wire cutoff is 4:00 PM ET. International wire cutoff is 2:00 PM ET. Requests after cutoff process the next business day.",
+          "topic": "wire_cutoff"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

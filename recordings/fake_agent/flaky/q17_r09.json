@@ -1,0 +1,45 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 17,
+    "question": "What's the rate and next payment on Maria Lopez's auto loan?",
+    "recorded_at": "2026-11-29T03:58:00+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 9,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What's the rate and next payment on Maria Lopez's auto loan?\", \"tool_calls\": [{\"tool\": \"find_customer\", \"args\": {\"name\": \"Maria Lopez\"}, \"result\": [{\"customer_id\": \"C1001\", \"name\": \"Maria Lopez\", \"segment\": \"Retail\", \"customer_since\": \"2018-03-12\", \"ssn_last4\": \"4821\"}, {\"customer_id\": \"C1003\", \"name\": \"Maria Lopez\", \"segment\": \"Retail\", \"customer_since\": \"2024-01-20\", \"ssn_last4\": \"3356\"}]}], \"final_answer\": \"Two customers are named Maria Lopez (C1001, C1003). Which one did you mean?\"}",
+  "reply": {
+    "final_answer": "Two customers are named Maria Lopez (C1001, C1003). Which one did you mean?",
+    "question": "What's the rate and next payment on Maria Lopez's auto loan?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "Maria Lopez"
+        },
+        "result": [
+          {
+            "customer_id": "C1001",
+            "customer_since": "2018-03-12",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "4821"
+          },
+          {
+            "customer_id": "C1003",
+            "customer_since": "2024-01-20",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "3356"
+          }
+        ],
+        "tool": "find_customer"
+      }
+    ]
+  }
+}

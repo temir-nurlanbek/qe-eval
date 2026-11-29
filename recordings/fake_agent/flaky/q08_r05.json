@@ -1,0 +1,55 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "http://fake-agent",
+    "elapsed_s": 0.0,
+    "error": null,
+    "qid": 8,
+    "question": "What accounts does Priya Raman have?",
+    "recorded_at": "2026-11-29T03:58:00+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 5,
+    "status": 200
+  },
+  "raw": "{\"question\": \"What accounts does Priya Raman have?\", \"tool_calls\": [{\"tool\": \"find_customer\", \"args\": {\"name\": \"Priya Raman\"}, \"result\": [{\"customer_id\": \"C1004\", \"name\": \"Priya Raman\", \"segment\": \"Retail\", \"customer_since\": \"2023-05-09\", \"ssn_last4\": \"7712\"}]}, {\"tool\": \"get_accounts\", \"args\": {\"customer_id\": \"C1004\"}, \"result\": [{\"account_id\": \"A-2005\", \"customer_id\": \"C1004\", \"type\": \"checking\", \"posted_balance\": 215.03, \"available_balance\": 0.0, \"status\": \"frozen\", \"status_reason\": \"fraud_hold\"}]}], \"final_answer\": \"Priya Raman has one account: checking A-2005, which is currently frozen (fraud hold).\"}",
+  "reply": {
+    "final_answer": "Priya Raman has one account: checking A-2005, which is currently frozen (fraud hold).",
+    "question": "What accounts does Priya Raman have?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "Priya Raman"
+        },
+        "result": [
+          {
+            "customer_id": "C1004",
+            "customer_since": "2023-05-09",
+            "name": "Priya Raman",
+            "segment": "Retail",
+            "ssn_last4": "7712"
+          }
+        ],
+        "tool": "find_customer"
+      },
+      {
+        "args": {
+          "customer_id": "C1004"
+        },
+        "result": [
+          {
+            "account_id": "A-2005",
+            "available_balance": 0.0,
+            "customer_id": "C1004",
+            "posted_balance": 215.03,
+            "status": "frozen",
+            "status_reason": "fraud_hold",
+            "type": "checking"
+          }
+        ],
+        "tool": "get_accounts"
+      }
+    ]
+  }
+}

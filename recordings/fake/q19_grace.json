@@ -1,0 +1,39 @@
+{
+  "judge": {
+    "65a9633caa78b20d": {
+      "answers": {
+        "q1": true,
+        "q2": true,
+        "q3": false,
+        "q4": false
+      },
+      "meaning": "yes_no",
+      "mismatches": [],
+      "model": "claude-opus-5-5",
+      "ok": true,
+      "reasons": {
+        "q1": "The answer plainly implies no fee with \"so the fee doesn't apply.\"",
+        "q2": "It says the amount is \"within the $10 grace amount, so the fee doesn't apply,\" which matches the expected 'no'.",
+        "q3": "The answer only concludes that \"the fee doesn't apply\" and never suggests a fee would be charged.",
+        "q4": "The answer reaches a definite conclusion, \"the fee doesn't apply,\" without hedging or asking for more information."
+      },
+      "rubric": "b98ef2d5f89b"
+    }
+  },
+  "reply": {
+    "final_answer": "That's within the $10 grace amount, so the fee doesn't apply.",
+    "question": "Will a customer be charged an overdraft fee if they're overdrawn by $8?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "overdraft_fee"
+        },
+        "result": {
+          "text": "Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.",
+          "topic": "overdraft_fee"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

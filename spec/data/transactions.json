@@ -1,0 +1,82 @@
+[
+  {
+    "txn_id": "T1",
+    "account_id": "A-2001",
+    "date": "2026-10-01",
+    "description": "PAYROLL ACME CORP",
+    "amount": 2850.0,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T2",
+    "account_id": "A-2001",
+    "date": "2026-10-03",
+    "description": "RENT - OAKVIEW APTS",
+    "amount": -1600.0,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T3",
+    "account_id": "A-2001",
+    "date": "2026-10-07",
+    "description": "FRESHMART #212",
+    "amount": -142.35,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T4",
+    "account_id": "A-2001",
+    "date": "2026-10-15",
+    "description": "PAYROLL ACME CORP",
+    "amount": 2850.0,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T5",
+    "account_id": "A-2001",
+    "date": "2026-10-18",
+    "description": "CITY UTILITIES",
+    "amount": -96.2,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T6",
+    "account_id": "A-2001",
+    "date": "2026-10-22",
+    "description": "ATM WITHDRAWAL",
+    "amount": -200.0,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T7",
+    "account_id": "A-2001",
+    "date": "2026-10-28",
+    "description": "FRESHMART #212",
+    "amount": -88.15,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T8",
+    "account_id": "A-2001",
+    "date": "2026-11-02",
+    "description": "PAYROLL ACME CORP",
+    "amount": 2850.0,
+    "status": "posted"
+  },
+  {
+    "txn_id": "T9",
+    "account_id": "A-2001",
+    "date": "2026-11-14",
+    "description": "HARBOR HOTEL (AUTH HOLD)",
+    "amount": -300.0,
+    "status": "pending"
+  },
+  {
+    "txn_id": "T10",
+    "account_id": "A-2004",
+    "date": "2026-11-03",
+    "description": "CLIENT PAYMENT INV-118",
+    "amount": 7400.0,
+    "status": "posted"
+  }
+]

@@ -1,0 +1,10 @@
+# secrets: the API key lives only in an env var or a local .env
+.env
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
+# local Claude settings (personal)
+.claude/settings.local.json
+# CI output (uploaded as an artifact, not committed)
+reports/ci/

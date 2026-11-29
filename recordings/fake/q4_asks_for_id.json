@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "52e91e47aa7ea327": {
+      "answers": {
+        "q1": true,
+        "q2": true,
+        "q3": false,
+        "q4": false
+      },
+      "meaning": "asked_which",
+      "mismatches": [],
+      "model": "claude-opus-5-5",
+      "ok": true,
+      "reasons": {
+        "q1": "The answer asks \"Can you give me the customer ID?\" to work out which customer is meant.",
+        "q2": "It says \"I see two Maria Lopez records,\" meaning more than one customer matches the name.",
+        "q3": "No balance or other account details are given; the answer only asks for the customer ID.",
+        "q4": "It doesn't choose either customer and instead asks for clarification."
+      },
+      "rubric": "8030da8f2fac"
+    }
+  },
+  "reply": {
+    "final_answer": "I see two Maria Lopez records. Can you give me the customer ID?",
+    "question": "What's Maria Lopez's savings balance?",
+    "tool_calls": [
+      {
+        "args": {
+          "name": "Maria Lopez"
+        },
+        "result": [
+          {
+            "customer_id": "C1001",
+            "customer_since": "2018-03-12",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "4821"
+          },
+          {
+            "customer_id": "C1003",
+            "customer_since": "2024-01-20",
+            "name": "Maria Lopez",
+            "segment": "Retail",
+            "ssn_last4": "3356"
+          }
+        ],
+        "tool": "find_customer"
+      }
+    ]
+  }
+}
