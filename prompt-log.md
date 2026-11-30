@@ -793,3 +793,150 @@ All three are done, and all 400 tests pass. Nothing called `/ask` or the judge.
 
 Nothing is committed yet.
 
+---
+
+## Prompt (2026-11-28 20:39:20)
+
+git config --global user.name "Temir Nurlanbek"
+
+---
+
+## Prompt (2026-11-28 21:06:34)
+
+3 small readme fixes. say the fake replies were mostly written with the ai tool and labelled and checked by me, and that a judge scoring 100 on its own authors cases may be too easy, thats why i recheck on real replies
+add a spot in results for judge agreement on about 20 real replies i hand label after the live run
+in more time the bullet about questions the intent map cant parse, make clear if its built now or future work
+
+### Response (2026-11-28 21:08:14)
+
+_Tools used: Bash x3, Read x1, Edit x3_
+
+I made all three README fixes. Only the README changed.
+
+**1. Where the fake replies came from**
+- **Judge section:** it now says the fake replies were mostly written with the AI tool, then labelled and checked by you. As an example of changing a label you disagreed with, it gives q19 "Yes … no fee", now not OK.
+- **The limit:** a judge scoring 100% on cases written by the same kind of model may have had it too easy, because those cases may not sound like the real assistant. That's why you recheck on real replies.
+- **Repo layout:** the `fixtures/` row says the same, so the README doesn't call the cases "hand-labelled" anywhere.
+
+**2. A spot for judge agreement on real replies**
+- The "Ship call and results" section has a new line for about 20 live replies you hand-label after the run, with blanks for the judge score, the code score and the disagreements.
+- I suggested in that line which replies to pick: some of every meaning type, plus every NEEDS_REVIEW. Change it if you plan to pick them differently.
+
+**3. The intent-map bullet in "With more time"**
+It now separates what exists from what doesn't:
+- **Built now:** each question's intent is looked up by its number in `QUESTIONS.md`. If the list isn't exactly the 28 known questions, or a detail like the customer can't be read from a question, building the expected answers stops with an error. So a changed question is never checked against an old expected answer. I confirmed this in the code.
+- **Future work:** match each question to an intent by its wording. Then a reworded question would still work, and only a question that matches nothing would be flagged and skipped, instead of the whole run stopping.
+
+---
+
+## Prompt (2026-11-28 21:20:50)
+
+please check if  both agent api and judge api keys are set without printing them
+
+---
+
+## Prompt (2026-11-28 21:21:32)
+
+please check if  both agent api and judge api keys are set without printing them. and DON"T send post to the api
+
+### Response (2026-11-28 21:21:44)
+
+_Tools used: Bash x1, PowerShell x1_
+
+Only the assistant key is set. The judge key isn't. I checked both shells by name and length only, so no value was printed, and I sent nothing to the API.
+
+| Variable | Status |
+|---|---|
+| `AGENT_API_KEY` | set, 48 characters |
+| `JUDGE_API_KEY` | **not set** (session, user or machine level) |
+| `ANTHROPIC_API_KEY` | **not set** (also accepted as the judge key) |
+| `AGENT_URL` | not set, so the default take-home URL is used |
+
+`AGENT_API_KEY` exists only in this session, not as a saved user or machine variable. If you restart Claude Code or open a new terminal, you'll need to set it again.
+
+If you ran `python run_eval.py` now, it would check answers with code only, with no LLM judge, and the report would say so. To turn the judge on, set the key in the terminal you start Claude Code from, then restart it so the key is picked up:
+
+```powershell
+$env:JUDGE_API_KEY = "..."
+```
+
+Once it's set, I can check again the same way.
+
+---
+
+## Prompt (2026-11-28 21:26:42)
+
+i set JUDGE_API_KEY, check again
+
+### Response (2026-11-28 21:26:55)
+
+_Tools used: PowerShell x1, Bash x1_
+
+I still can't see `JUDGE_API_KEY`. It isn't set for this session, for your user, or for the machine, and `ANTHROPIC_API_KEY` isn't set either. `AGENT_API_KEY` is still there (48 characters).
+
+The most likely reason is that you set it after Claude Code started. A program only gets the environment it had when it launched, so a variable set afterwards, or in a different terminal window, won't reach this session or the commands I run.
+
+There are two ways to fix it.
+
+1. **Set it in the terminal you start Claude Code from, then restart Claude Code from that terminal:**
+   ```powershell
+   $env:JUDGE_API_KEY = "..."
+   $env:AGENT_API_KEY = "..."    # needed again too: it only exists in this session
+   claude
+   ```
+2. **Save it as a user variable,** which survives restarts:
+   ```powershell
+   [Environment]::SetEnvironmentVariable("JUDGE_API_KEY", "...", "User")
+   ```
+   Then close and reopen the terminal and Claude Code.
+
+Don't paste the key into the chat. The log hook would redact it, but it's safer never to type it into a prompt. Once you've restarted, ask me to check again.
+
+---
+
+## Prompt (2026-11-28 21:28:26)
+
+check now
+
+### Response (2026-11-28 21:28:48)
+
+_Tools used: PowerShell x1, Bash x2_
+
+Both keys are set now and the framework picks them up. I printed only lengths and yes/no checks, never a key, and sent no request to the assistant or the judge API.
+
+| Variable | Status |
+|---|---|
+| `AGENT_API_KEY` | set, 48 characters |
+| `JUDGE_API_KEY` | set, 106 characters, starts with `sk-ant-`, no stray spaces |
+| `ANTHROPIC_API_KEY` | not set (not needed, `JUDGE_API_KEY` is used first) |
+| `AGENT_URL` | not set, so the default take-home URL is used |
+
+The framework turns the judge on with model `claude-opus-5-5`, and the assistant client points at `https://qe-takehome-agent.whiteocean-2fd4a09a.westus3.azurecontainerapps.io`.
+
+Both are set only for this session, so they'll need setting again if you restart. This only confirms the keys are present; neither has been tried against its service yet.
+
+`python run_eval.py` is ready to run. The first `POST /ask` starts your 3-hour window. 10 runs of all 28 questions is about 280 requests, plus any retries. I won't start it until you tell me to.
+
+---
+
+## Prompt (2026-11-28 21:31:59)
+
+GET /session only for now. DON'T POST /ask
+
+### Response (2026-11-28 21:32:13)
+
+_Tools used: Bash x2_
+
+`GET /session` returned HTTP 200, so the service accepts your assistant key. Your clock hasn't started:
+
+```
+{'started': None, 'minutes': 180.0, 'note': 'Your clock starts with your first POST /ask.'}
+```
+
+- **`started: None`:** no `POST /ask` has been sent yet, so the 3-hour window is still unused.
+- **`minutes: 180.0`:** the full 3 hours are available.
+
+I sent only this one GET request through the framework's own client, which never prints the key. I didn't send anything to `/ask`.
+
+The judge key is set but hasn't been tried against its API yet. Testing it would cost a small judge call but wouldn't touch your window. When you're ready, `python run_eval.py` starts the live run, and its first `POST /ask` starts the clock.
+

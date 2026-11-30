@@ -12,6 +12,7 @@ This framework asks the bank's AI assistant the 28 listed questions, 10 times ea
 > - **Warnings:** …
 > - **Per-question summary / notable wrong answers:** …
 > - **Human reviews applied:** …
+> - **Judge agreement on real replies:** about 20 live replies, hand-labelled by me after the run (picked to cover every meaning type, plus every NEEDS_REVIEW): judge …/20 correct, code …/20 correct, disagreements: …
 > - Full report: [`reports/report.md`](reports/report.md)
 
 ## Setup and run
@@ -125,11 +126,15 @@ The judge never decides pass or fail and never sees a score. Code compares its a
 
 A NEEDS_REVIEW is settled only by a person in `reviews.json` (see below).
 
-**Why the judge can be trusted, measured:**
-- I ran it on 55 hand-labelled fake replies, including hard cases: echoes, "yes but", rule clauses, and "can't use it" without saying frozen. It agreed with every label (55/55), against 51/55 for code alone.
+**How far the judge can be trusted, measured:**
+- I ran it on 55 fake replies, including hard cases: echoes, "yes but", rule clauses, and "can't use it" without saying frozen. It agreed with every label (55/55), against 51/55 for code alone.
 - Over 3 repeated runs, 0 of 51 verdicts changed.
 
-The results are in `reports/judge_agreement.md` and `reports/judge_stability.md`. The judge is still kept off the numbers: code is exact there, and a model is not.
+The results are in `reports/judge_agreement.md` and `reports/judge_stability.md`.
+
+**Limit:** the fake replies were mostly written with the AI tool. I labelled them and checked them, and changed labels where I disagreed (e.g. q19 "Yes … no fee" is now not OK). A judge that scores 100% on cases written by the same kind of model may have had it too easy: those cases may not sound like the real assistant. That's why I recheck agreement on real replies after the live run (see *Ship call and results*).
+
+The judge is still kept off the numbers: code is exact there, and a model is not.
 
 ### Scores per dimension
 
@@ -211,7 +216,7 @@ Every prompt I gave the AI tool, and its replies, is in [`prompt-log.md`](prompt
 | `agent/` | `/ask` client (retries, timeout) and the recorder |
 | `evaluation/` | Runner, ship rule, human reviews, report rendering |
 | `dimensions.py` | Per-dimension scores and tool precision, recall and F1 |
-| `fixtures/` | Hand-labelled fake replies and the fake assistant |
+| `fixtures/` | Fake replies (mostly written with the AI tool, labelled and checked by me) and the fake assistant |
 | `recordings/` | Recorded runs (raw replies plus judge verdicts) |
 | `reports/` | Reports. Fake runs write only to `reports/fake/`. |
 | `tests/` | Tests |
@@ -219,7 +224,9 @@ Every prompt I gave the AI tool, and its replies, is in [`prompt-log.md`](prompt
 ## With more time
 
 - **Run against the unseen version** and compare it with this run, per question: pass rate changes and new kinds of wrong answer.
-- **Check that new questions are parsed right.** A question the intent map can't parse is flagged, so a reworded question is never checked against a wrong expectation.
+- **Handle reworded or new questions (future work).**
+  - *Built now:* the intent of each question is mapped by its number in `QUESTIONS.md`. If the list is not exactly the 28 known questions, or a question's details (e.g. the customer) can't be read, building the expected answers stops with an error. A changed question is never checked silently against an old expectation.
+  - *Future:* match each question to an intent by its text instead. Then a reworded question would still work, and only a question that matches no intent would be flagged and skipped, instead of the whole run stopping.
 - **Statistical confidence:** confidence intervals on pass rates (e.g. Wilson), and more runs only for questions near a threshold, instead of a fixed 10.
 - **A larger, independently labelled set for the judge,** labelled by someone other than me. Also a second judge model, with model disagreement treated as NEEDS_REVIEW.
 - **Latency and cost budgets** in the ship rule (p95 response time, tool calls per answer).
