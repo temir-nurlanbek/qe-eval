@@ -105,11 +105,16 @@ def judge_mode(judge: CountingJudge | None) -> str:
     s = judge.sources
     if not s:
         return "no meaning checks were run"
+    live, rec, none = s.get("live", 0), s.get("recorded", 0), s.get("none", 0)
+    extra = f", {none} without a verdict (code only)" if none else ""
+    if live:  # at least one verdict was really asked for now
+        parts = [f"live {live}"] + ([f"recorded {rec}"] if rec else [])
+        return f"LLM judge live ({judge.client.model}); verdicts: {', '.join(parts)}{extra}"
+    if rec:   # every verdict came from the recording, key or not
+        key = "judge key set but not needed" if judge.live else "no judge key"
+        return f"recorded judge verdicts replayed ({key}): {rec}{extra}"
     if judge.live:
-        return f"LLM judge live ({judge.client.model}); verdicts: " + ", ".join(f"{k} {v}" for k, v in s.items())
-    if s.get("recorded"):
-        extra = f", {s['none']} without a verdict (code only)" if s.get("none") else ""
-        return f"recorded judge verdicts replayed (no judge key): {s['recorded']}{extra}"
+        return f"LLM judge ({judge.client.model}) available but no meaning verdicts were needed"
     return "code checks only: no judge key and no recorded verdicts, meaning read by phrase lists"
 
 

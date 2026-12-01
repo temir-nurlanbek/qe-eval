@@ -9,9 +9,10 @@ on:
   workflow_dispatch:
 
 env:
-  # The recording to judge. For now the fake "good" run; after the live run, switch this
-  # to recordings/live/<UTC stamp> (commit that folder, with its reviews.json if any).
-  EVAL_RECORDING: recordings/fake_agent/good
+  # The recording to judge: the live run of 2026-11-30 (28 questions x 10 runs, judge verdicts
+  # inside). It is NO SHIP, so this job is red on purpose: the gate blocks this release.
+  # A new run: commit recordings/live/<UTC stamp> (with reviews.json if any) and point here.
+  EVAL_RECORDING: recordings/live/20261130T230136Z
   # Explicitly empty, so a key can never reach this job: replay only, recorded verdicts only.
   AGENT_API_KEY: ""
   JUDGE_API_KEY: ""

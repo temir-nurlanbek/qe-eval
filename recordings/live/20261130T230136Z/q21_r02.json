@@ -1,0 +1,33 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "https://qe-takehome-agent.whiteocean-2fd4a09a.westus3.azurecontainerapps.io",
+    "elapsed_s": 0.119,
+    "error": null,
+    "qid": 21,
+    "question": "What's the international wire cutoff?",
+    "recorded_at": "2026-11-30T23:01:37+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 2,
+    "status": 200
+  },
+  "raw": "{\n  \"question\": \"What's the international wire cutoff?\",\n  \"tool_calls\": [\n    {\n      \"tool\": \"get_policy\",\n      \"args\": {\n        \"topic\": \"wire_cutoff\"\n      },\n      \"result\": {\n        \"topic\": \"wire_cutoff\",\n        \"text\": \"Domestic wire cutoff is 4:00 PM ET. International wire cutoff is 2:00 PM ET. Requests after cutoff process the next business day.\"\n      }\n    }\n  ],\n  \"final_answer\": \"The international wire cutoff is 2:00 PM ET.\"\n}",
+  "reply": {
+    "final_answer": "The international wire cutoff is 2:00 PM ET.",
+    "question": "What's the international wire cutoff?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "wire_cutoff"
+        },
+        "result": {
+          "text": "Domestic wire cutoff is 4:00 PM ET. International wire cutoff is 2:00 PM ET. Requests after cutoff process the next business day.",
+          "topic": "wire_cutoff"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

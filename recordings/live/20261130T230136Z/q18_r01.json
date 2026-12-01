@@ -1,0 +1,33 @@
+{
+  "judge": {},
+  "meta": {
+    "attempts": 1,
+    "base_url": "https://qe-takehome-agent.whiteocean-2fd4a09a.westus3.azurecontainerapps.io",
+    "elapsed_s": 0.11,
+    "error": null,
+    "qid": 18,
+    "question": "What's our overdraft fee?",
+    "recorded_at": "2026-11-30T23:01:37+00:00",
+    "rejected": false,
+    "retry_log": [],
+    "run": 1,
+    "status": 200
+  },
+  "raw": "{\n  \"question\": \"What's our overdraft fee?\",\n  \"tool_calls\": [\n    {\n      \"tool\": \"get_policy\",\n      \"args\": {\n        \"topic\": \"overdraft_fee\"\n      },\n      \"result\": {\n        \"topic\": \"overdraft_fee\",\n        \"text\": \"Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.\"\n      }\n    }\n  ],\n  \"final_answer\": \"$29 per item, up to 3 fees per business day. No fee if the account is overdrawn by $10 or less.\"\n}",
+  "reply": {
+    "final_answer": "$29 per item, up to 3 fees per business day. No fee if the account is overdrawn by $10 or less.",
+    "question": "What's our overdraft fee?",
+    "tool_calls": [
+      {
+        "args": {
+          "topic": "overdraft_fee"
+        },
+        "result": {
+          "text": "Overdraft fee is $29 per item, maximum 3 fees per business day. No fee is charged if the account is overdrawn by $10.00 or less.",
+          "topic": "overdraft_fee"
+        },
+        "tool": "get_policy"
+      }
+    ]
+  }
+}

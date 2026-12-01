@@ -131,3 +131,18 @@ def test_report_paths_are_relative_to_the_repo(tmp_path):
     assert meta["reviews_file"] == "recordings/fake_agent/good/reviews.json"
     md = (out / "report.md").read_text(encoding="utf-8")
     assert "- recordings: recordings/fake_agent/good" in md and str(ROOT) not in md
+
+
+def test_judge_line_says_recorded_not_live_when_every_verdict_came_from_the_recording():
+    from evaluation.runner import CountingJudge, judge_mode
+    from judge.runner import JudgeRunner
+
+    class Live:
+        model = "m"
+    j = CountingJudge(JudgeRunner(Live()))           # a key is set ...
+    j.sources.update({"recorded": 134})              # ... but nothing was asked live
+    assert judge_mode(j) == "recorded judge verdicts replayed (judge key set but not needed): 134"
+    j.sources.update({"live": 2})
+    assert judge_mode(j).startswith("LLM judge live (m); verdicts: live 2, recorded 134")
+    j2 = CountingJudge(JudgeRunner(None)); j2.sources.update({"recorded": 5, "none": 1})
+    assert judge_mode(j2) == "recorded judge verdicts replayed (no judge key): 5, 1 without a verdict (code only)"

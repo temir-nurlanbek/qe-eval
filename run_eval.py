@@ -9,7 +9,7 @@ Options:
     --replay DIR       evaluate a recording folder; never calls the assistant
     --workers N        parallel requests (live), default 4
     --record-dir DIR   where live replies are saved (default recordings/live/<UTC time>)
-    --out DIR          where report.md / report.json go (default reports/; fake runs: reports/fake/<name>/)
+    --out DIR          where report.md / report.json / report.html go (default reports/; fake runs: reports/fake/<name>/)
     --reviews FILE     human sign-offs for NEEDS_REVIEW (default <recording folder>/reviews.json)
     --fake-agent NAME  test only: the real client against fixtures/fake_agent.py, no network
 
@@ -27,6 +27,7 @@ Exit code: 0 SHIP, 1 NO SHIP, 2 setup error (no key, bad key, nothing to replay,
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from datetime import datetime, timezone
@@ -35,6 +36,7 @@ from pathlib import Path
 from agent import KEY_ENV, AgentClient, AuthError, load_attempts, read_manifest, write_manifest
 from evaluation import (CountingJudge, collect_live, decide, evaluate_attempts, judge_mode, render_json,
                         render_md, summarise)
+from evaluation.html import render_html
 from evaluation.render import now
 from evaluation.reviews import REVIEWS_FILE, ReviewError, apply_reviews, load_reviews
 from expectations import build_expected
@@ -139,7 +141,9 @@ def main(argv=None) -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "report.md").write_text(render_md(decision, summaries, evals, meta, applied), encoding="utf-8")
-    (args.out / "report.json").write_text(render_json(decision, summaries, evals, meta, applied), encoding="utf-8")
+    report_json = render_json(decision, summaries, evals, meta, applied)
+    (args.out / "report.json").write_text(report_json, encoding="utf-8")
+    (args.out / "report.html").write_text(render_html(json.loads(report_json)), encoding="utf-8")
     print(f"\n{'SHIP' if decision.ship else 'NO SHIP'}")
     for b in decision.blocking:
         print(f"  blocking: {b}")
@@ -148,7 +152,7 @@ def main(argv=None) -> int:
     print(f"judge: {meta['judge_mode']}")
     if applied:
         print(f"human reviews applied: {', '.join(a.review.run_id for a in applied)}")
-    print(f"written: {args.out / 'report.md'}, {args.out / 'report.json'}")
+    print(f"written: {args.out / 'report.md'}, {args.out / 'report.json'}, {args.out / 'report.html'}")
     return 0 if decision.ship else 1
 
 
